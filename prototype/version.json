@@ -1,8 +1,8 @@
 {
-  "version": "2026-11-13-unconnected-details",
-  "description": "增加显示未接入设备详情会话开关；修正垂直交通底部底色及滚动；保留五条确认更新说明",
-  "bytes": 14224194,
-  "sha256": "CB809E86D24969B26E28CDFEA427B5D171E504D8020F5E9E7FF5EF3569BA0BE1",
+  "version": "2026-12-10-latest-demo",
+  "description": "九屏演示及本版首次更新说明",
+  "bytes": 28835419,
+  "sha256": "E88A0CEB3FFDE28C19D0C18E3ADC4F5A49C96C241C414288B7937DC6147B58C8",
   "routes": [
     "overview",
     "industry",
@@ -15,8 +15,8 @@
     "environment"
   ],
   "data": "本地模拟原型；未明确厂家/来源的泛对象不猜测归属",
-  "businessVersion": "2026-11-13-unconnected-details",
-  "businessSha256": "C0956982F32F47D9FA4356489C308FD210D56F1323E2370E41C7E1B3EBFD5AB3",
-  "notesSha256": "16CEE3820363A33D1487A6A32530CBF38BEDE6EAC6B8A587CB6B9D24F4C35E78",
+  "businessVersion": "2026-12-10-latest-demo",
+  "businessSha256": "1AEF120CF630BD354CB5783D5F2C1C8FCE635E40C36E38E94DF08DCDEEC649B2",
+  "notesSha256": "C46004FC07A34FA964711F4BEC27BED2342F9A61ABD8B297EE904541BF67F871",
   "releaseNotes": "embedded with actual HTML version"
 }

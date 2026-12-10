@@ -4,7 +4,7 @@
   var configNode=document.getElementById('ioc-release-data');if(!configNode)return;
   var release;try{release=JSON.parse(configNode.textContent);}catch(ignore){return;}
   if(!release.id||!Array.isArray(release.items))return;
-  var frame=document.getElementById('screen'),loading=document.getElementById('loading');if(!frame)return;
+  var frame=document.getElementById('screen')||document.getElementById('app'),loading=document.getElementById('loading');if(!frame)return;
   var key='hhl:ioc:release-read:'+release.id,seen=false,opened=false,lastFocus=null,frameInert=false;
   try{seen=localStorage.getItem(key)==='read';}catch(ignore){try{seen=sessionStorage.getItem(key)==='read';}catch(ignoreAgain){}}
   var style=document.createElement('style');style.textContent=`
@@ -34,6 +34,8 @@
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
   var tools=el('div','release-tools');tools.setAttribute('aria-label','原型查看工具');document.body.appendChild(tools);
   var entry=el('button','release-entry','更新说明');entry.type='button';entry.title='查看本次原型更新';tools.appendChild(entry);
+  // Only show the old preview switch when its original iframe integration is available.
+  if(frame.tagName==='IFRAME'){
   var detailsKey='hhl:ioc:show-unconnected-details',showDetails=false;try{showDetails=sessionStorage.getItem(detailsKey)==='1';}catch(ignore){}
   var detailsLabel=el('label','release-details-toggle');detailsLabel.title='开启后查看已设计字段与模拟数据，不代表设备已接入';
   var detailsSwitch=el('input');detailsSwitch.type='checkbox';detailsSwitch.setAttribute('aria-label','显示未接入设备详情');detailsSwitch.checked=showDetails;
@@ -42,6 +44,7 @@
   function syncDetails(){try{var api=frame.contentWindow.IOCIntegration;if(api&&api.setDetailsVisible)api.setDetailsVisible(showDetails);}catch(ignore){}}
   detailsSwitch.addEventListener('change',function(){showDetails=detailsSwitch.checked;detailsSample.hidden=!showDetails;try{if(showDetails)sessionStorage.setItem(detailsKey,'1');else sessionStorage.removeItem(detailsKey);}catch(ignore){}syncDetails();if(!showDetails){if(loading)loading.hidden=false;if(frame.srcdoc)frame.srcdoc=frame.srcdoc;else frame.src=frame.src;}});
   frame.addEventListener('load',syncDetails);syncDetails();
+  }
   var layer=el('div','release-layer');layer.hidden=true;var dialog=el('section','release-dialog');dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','release-heading');
   var head=el('header','release-head'),title=el('h2','',release.title||'本次原型更新');title.id='release-heading';head.appendChild(title);head.appendChild(el('time','',release.date));var close=el('button','release-close','×');close.type='button';close.setAttribute('aria-label','关闭更新说明');head.appendChild(close);
   var body=el('div','release-body');if(release.intro)body.appendChild(el('p','release-intro',release.intro));
@@ -50,7 +53,7 @@
   function open(){if(!layer.hidden)return;lastFocus=document.activeElement;frameInert=frame.inert;frame.inert=true;tools.inert=true;layer.hidden=false;opened=true;ok.focus();}
   function dismiss(){if(layer.hidden)return;layer.hidden=true;seen=true;try{localStorage.setItem(key,'read');}catch(ignore){try{sessionStorage.setItem(key,'read');}catch(ignoreAgain){}}frame.inert=frameInert;tools.inert=false;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});}
   close.addEventListener('click',dismiss);ok.addEventListener('click',dismiss);entry.addEventListener('click',open);
-  layer.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();dismiss();}if(e.key==='Tab'){var buttons=Array.from(layer.querySelectorAll('button')),first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+  layer.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss();}if(e.key==='Tab'){var buttons=Array.from(layer.querySelectorAll('button')),first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
   function firstVisit(){if(!seen&&!opened&&(!loading||loading.hidden))open();}
   frame.addEventListener('load',function(){setTimeout(firstVisit,0);});firstVisit();
 })();
