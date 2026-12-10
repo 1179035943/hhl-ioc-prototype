@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-10-latest-demo",
+  "version": "2026-12-10-scene-access",
   "description": "九屏演示及本版首次更新说明",
-  "bytes": 28835419,
-  "sha256": "E88A0CEB3FFDE28C19D0C18E3ADC4F5A49C96C241C414288B7937DC6147B58C8",
+  "bytes": 28847018,
+  "sha256": "EE2A01A44734856CF49F9D3383222F4CA79EBBA897D8D3F2A0498D94F4B2948A",
   "routes": [
     "overview",
     "industry",
@@ -15,8 +15,8 @@
     "environment"
   ],
   "data": "本地模拟原型；未明确厂家/来源的泛对象不猜测归属",
-  "businessVersion": "2026-12-10-latest-demo",
-  "businessSha256": "1AEF120CF630BD354CB5783D5F2C1C8FCE635E40C36E38E94DF08DCDEEC649B2",
-  "notesSha256": "C46004FC07A34FA964711F4BEC27BED2342F9A61ABD8B297EE904541BF67F871",
+  "businessVersion": "2026-12-10-scene-access",
+  "businessSha256": "315934E9293EF906C7686DAF39D39F05E9194F00F4F75D3D461055EDEE573B67",
+  "notesSha256": "63162E48146FBB8BEE46735E17D4A09E93052F955D155548F6DD91192875A8AE",
   "releaseNotes": "embedded with actual HTML version"
 }
